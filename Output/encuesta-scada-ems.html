@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuesta de percepción sobre el SCADA/EMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --color-blue-primary:#003E7E;
+  --color-turquoise:#00B8A9;
+  --color-gray-eng:#5B6675;
+  --color-white:#FFFFFF;
+  --color-blue-dark:#0A2D6B;
+  --color-blue-light:#2B6CB0;
+  --color-turquoise-light:#39D2C7;
+  --color-gray-light:#D7DDE4;
+  --color-gray-lightest:#F4F6F8;
+  --color-black-corp:#222222;
+
+  --surface-page:var(--color-white);
+  --surface-section:var(--color-gray-lightest);
+  --surface-card:var(--color-white);
+  --surface-dark:var(--color-blue-dark);
+  --border-subtle:var(--color-gray-light);
+  --border-strong:var(--color-gray-eng);
+
+  --text-primary:var(--color-black-corp);
+  --text-secondary:var(--color-gray-eng);
+  --text-on-dark:var(--color-white);
+  --text-brand:var(--color-blue-primary);
+  --text-muted:#8b94a1;
+
+  --accent:var(--color-turquoise);
+  --accent-light:var(--color-turquoise-light);
+
+  --focus-ring:var(--color-blue-light);
+  --shadow-color:220 20% 30%;
+
+  --font-display:'Montserrat',sans-serif;
+  --font-body:'Montserrat',sans-serif;
+  --font-mono:'Roboto Mono',ui-monospace,monospace;
+
+  --text-xs:.75rem;
+  --text-sm:.875rem;
+  --text-base:1rem;
+  --text-lg:1.125rem;
+  --text-xl:1.25rem;
+  --text-2xl:1.5rem;
+  --text-3xl:1.875rem;
+  --text-4xl:2.25rem;
+
+  --leading-tight:1.15;
+  --leading-snug:1.35;
+  --leading-normal:1.6;
+  --tracking-wide:0.04em;
+
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px;
+
+  --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-full:999px;
+  --shadow-sm:0 1px 2px hsl(var(--shadow-color)/.08);
+  --shadow-md:0 4px 16px hsl(var(--shadow-color)/.10);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-body);color:var(--text-primary);background:var(--surface-page)}
+a{color:var(--color-blue-light);text-decoration:none}
+a:hover{color:var(--color-blue-dark);text-decoration:underline}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+::selection{background:var(--color-turquoise);color:#fff}
+
+.btn{font-family:var(--font-body);font-weight:600;border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:filter .15s ease;border:1px solid transparent}
+.btn:hover:not(:disabled){filter:brightness(0.9)}
+.btn:disabled{cursor:not-allowed;opacity:.45}
+.btn-lg{padding:14px 26px;font-size:var(--text-lg)}
+.btn-md{padding:11px 20px;font-size:var(--text-base)}
+.btn-primary{background:var(--color-blue-primary);color:#fff;border-color:var(--color-blue-primary)}
+.btn-secondary{background:#fff;color:var(--color-blue-primary);border-color:var(--color-blue-primary)}
+.btn-ghost{background:transparent;color:var(--color-blue-primary);border-color:transparent}
+.btn-full{width:100%}
+
+.badge{font-family:var(--font-body);font-weight:600;font-size:var(--text-xs);padding:4px 10px;border-radius:var(--radius-full);display:inline-block;letter-spacing:var(--tracking-wide);text-transform:uppercase}
+.badge-blue{background:var(--color-blue-primary);color:#fff}
+.badge-turquoise{background:var(--color-turquoise);color:#fff}
+
+.radio-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.radio-dot.checked{border-color:var(--color-blue-primary)}
+.radio-dot.checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--color-blue-primary)}
+
+input[type=text], input[type=password], textarea{
+  font-family:var(--font-body);font-size:var(--text-base);padding:11px 12px;border-radius:var(--radius-sm);
+  border:1px solid var(--border-subtle);outline:none;background:#fff;color:var(--text-primary);width:100%;
+}
+input[type=text]:focus, input[type=password]:focus, textarea:focus{border-color:var(--color-blue-light);box-shadow:0 0 0 3px rgba(43,108,176,.15)}
+
+.error-box{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;background:#fdecea;border:1px solid #e6b3ac;border-radius:var(--radius-sm);color:#c0392b;font-size:var(--text-sm)}
+.card{background:#fff;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:var(--space-10)}
+
+.step{display:none;animation:fadeUp .35s ease}
+.step.active{display:block}
+.view{display:none}
+.view.active{display:flex}
+
+.likert-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:var(--radius-md);border:2px solid var(--border-subtle);background:#fff;cursor:pointer;transition:border-color .15s ease}
+.likert-opt.selected{border-color:var(--color-blue-primary);background:rgba(0,62,126,0.06)}
+.likert-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:var(--text-sm);background:var(--surface-section);color:var(--text-secondary)}
+.likert-opt.selected .likert-dot{background:var(--color-blue-primary);color:#fff}
+
+.role-opt{cursor:pointer;display:flex;align-items:center;gap:var(--space-4);padding:var(--space-5);border-radius:var(--radius-md);border:2px solid var(--border-subtle);background:#fff}
+.role-opt.selected{border-color:var(--color-blue-primary);background:rgba(0,62,126,0.05)}
+</style>
+</head>
+<body>
+
+<div style="min-height:100vh;background:var(--surface-section);display:flex;flex-direction:column">
+
+  <!-- LOGIN VIEW -->
+  <div id="view-login" class="view active" style="min-height:100vh;display:grid;grid-template-columns:1fr 1fr">
+    <div style="position:relative;background:var(--surface-dark);display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-16);overflow:hidden">
+      <img src="assets/hero.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.35" alt="">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,45,107,0.75),rgba(10,45,107,0.92))"></div>
+      <div style="position:relative;z-index:1">
+        <img src="assets/imagotipo-blanco.svg" style="height:34px" alt="PBergy">
+      </div>
+      <div style="position:relative;z-index:1;max-width:460px">
+        <div style="display:inline-block;padding:6px 12px;border-radius:var(--radius-full);background:rgba(0,184,169,0.18);border:1px solid var(--color-turquoise);color:var(--accent-light);font-size:var(--text-xs);font-weight:600;letter-spacing:var(--tracking-wide);text-transform:uppercase;margin-bottom:var(--space-5)">Piloto de encuesta</div>
+        <h1 style="font-size:var(--text-4xl);font-weight:700;line-height:var(--leading-tight);color:#fff;margin:0 0 var(--space-4)">Percepción sobre el SCADA/EMS</h1>
+        <p style="font-size:var(--text-lg);line-height:var(--leading-normal);color:rgba(255,255,255,0.78);margin:0">Su experiencia diaria operando o administrando el sistema es insumo directo para la evaluación de riesgos operativos y el proceso de adquisición del nuevo sistema.</p>
+      </div>
+      <div style="position:relative;z-index:1;font-size:var(--text-sm);color:rgba(255,255,255,0.55)">Prototipo desarrollado por la consultora · fuera del perímetro institucional</div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:center;padding:var(--space-16)">
+      <div style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:var(--space-6)">
+        <div>
+          <h2 style="font-size:var(--text-2xl);font-weight:700;margin:0 0 var(--space-2)">Acceso al centro piloto</h2>
+          <p style="font-size:var(--text-sm);color:var(--text-secondary);margin:0">Ingrese las credenciales compartidas provistas por su gerencia. No use datos personales: este acceso no lo identifica.</p>
+        </div>
+
+        <form id="login-form" style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <label style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:var(--text-sm);font-weight:600">Usuario del centro</span>
+            <input id="login-user" type="text" placeholder="ej. piloto.cen" autocomplete="off">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:var(--text-sm);font-weight:600">Contraseña</span>
+            <input id="login-pass" type="password" placeholder="••••••••" autocomplete="off">
+          </label>
+
+          <div id="login-error" class="error-box" style="display:none">
+            <span>⚠</span><span>Usuario o contraseña incorrectos. Verifique las credenciales compartidas del centro piloto e intente de nuevo.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full">Ingresar a la encuesta</button>
+        </form>
+
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:var(--space-4);border-top:1px solid var(--border-subtle)">
+          <span style="font-size:var(--text-xs);color:var(--text-muted)">Credenciales de demostración de este prototipo</span>
+          <span style="font-size:var(--text-xs);color:var(--text-secondary);font-family:var(--font-mono)">usuario: piloto.cen · contraseña: SCADA-2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP VIEW -->
+  <div id="view-app" class="view" style="flex-direction:column;min-height:100vh">
+    <header style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-8);background:#fff;border-bottom:1px solid var(--border-subtle)">
+      <img src="assets/imagotipo-color.svg" style="height:24px" alt="PBergy">
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <span style="font-size:var(--text-xs);color:var(--text-muted)">Centro piloto</span>
+        <span class="badge badge-blue">Sesión anónima</span>
+      </div>
+    </header>
+
+    <div id="progress-bar" style="height:4px;background:var(--border-subtle);position:relative;display:none">
+      <div id="progress-fill" style="position:absolute;left:0;top:0;bottom:0;background:var(--color-turquoise);transition:width .3s ease;width:0%"></div>
+    </div>
+
+    <main style="flex:1;display:flex;align-items:center;justify-content:center;padding:var(--space-10) var(--space-6)">
+      <div style="width:100%;max-width:640px">
+
+        <!-- Step: intro -->
+        <div id="step-intro" class="step card">
+          <span class="badge badge-turquoise">Antes de comenzar</span>
+          <h2 style="font-size:var(--text-3xl);font-weight:700;margin:var(--space-4) 0 var(--space-4);line-height:var(--leading-tight)">Encuesta de percepción sobre el SCADA/EMS</h2>
+          <p style="font-size:var(--text-base);line-height:var(--leading-normal);color:var(--text-secondary);margin:0 0 var(--space-5)">Esta encuesta recoge su percepción sobre aspectos funcionales, operativos y de soporte del sistema SCADA/EMS que opera su centro. Los resultados alimentan la evaluación de riesgos operativos y el proceso de adquisición de un nuevo sistema para la institución.</p>
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-6)">
+            <div style="display:flex;gap:var(--space-3);align-items:flex-start">
+              <span style="color:var(--color-turquoise);font-weight:700">✓</span>
+              <span style="font-size:var(--text-sm);color:var(--text-primary)">Sus respuestas son anónimas a nivel individual. Solo se registra su rol, para comparar patrones dentro del centro.</span>
+            </div>
+            <div style="display:flex;gap:var(--space-3);align-items:flex-start">
+              <span style="color:var(--color-turquoise);font-weight:700">✓</span>
+              <span style="font-size:var(--text-sm);color:var(--text-primary)">Toma aproximadamente 5 minutos.</span>
+            </div>
+            <div style="display:flex;gap:var(--space-3);align-items:flex-start">
+              <span style="color:var(--color-turquoise);font-weight:700">✓</span>
+              <span style="font-size:var(--text-sm);color:var(--text-primary)">Una vez enviada, la respuesta no puede editarse. No hay guardado parcial: si pierde la conexión antes de enviar, deberá volver a intentarlo.</span>
+            </div>
+          </div>
+          <button id="btn-go-role" class="btn btn-primary btn-lg">Comenzar encuesta</button>
+        </div>
+
+        <!-- Step: role -->
+        <div id="step-role" class="step card">
+          <span style="font-size:var(--text-xs);font-weight:600;color:var(--text-muted);letter-spacing:var(--tracking-wide);text-transform:uppercase">Pregunta de clasificación</span>
+          <h2 style="font-size:var(--text-2xl);font-weight:700;margin:var(--space-3) 0 var(--space-6)">¿Cuál es su rol respecto al SCADA/EMS?</h2>
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-8)">
+            <div id="role-usuario" class="role-opt" data-role="usuario">
+              <span class="radio-dot"></span>
+              <div>
+                <div style="font-weight:600;font-size:var(--text-base)">Usuario operativo</div>
+                <div style="font-size:var(--text-sm);color:var(--text-secondary)">Opera el SCADA/EMS en tiempo real como parte de sus funciones diarias.</div>
+              </div>
+            </div>
+            <div id="role-admin" class="role-opt" data-role="admin">
+              <span class="radio-dot"></span>
+              <div>
+                <div style="font-weight:600;font-size:var(--text-base)">Administrador técnico</div>
+                <div style="font-size:var(--text-sm);color:var(--text-secondary)">Administra, configura o da soporte técnico al sistema.</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between">
+            <button id="btn-role-back" class="btn btn-ghost btn-md">Atrás</button>
+            <button id="btn-role-continue" class="btn btn-primary btn-md" disabled>Continuar</button>
+          </div>
+        </div>
+
+        <!-- Step: question -->
+        <div id="step-question" class="step card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-2)">
+            <span id="q-category" style="font-size:var(--text-xs);font-weight:600;color:var(--color-blue-primary);letter-spacing:var(--tracking-wide);text-transform:uppercase"></span>
+            <span id="q-position" style="font-size:var(--text-xs);color:var(--text-muted)"></span>
+          </div>
+          <h2 id="q-text" style="font-size:var(--text-xl);font-weight:700;margin:0 0 var(--space-6);line-height:var(--leading-snug)"></h2>
+
+          <div style="display:flex;flex-direction:column;gap:var(--space-2);margin-bottom:var(--space-8)">
+            <div id="likert-options" style="display:flex;justify-content:space-between;gap:var(--space-2)"></div>
+            <div style="display:flex;justify-content:space-between;padding:0 4px">
+              <span style="font-size:var(--text-xs);color:var(--text-muted)">Muy en desacuerdo</span>
+              <span style="font-size:var(--text-xs);color:var(--text-muted)">Muy de acuerdo</span>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between">
+            <button id="btn-q-back" class="btn btn-ghost btn-md">Atrás</button>
+            <button id="btn-q-next" class="btn btn-primary btn-md" disabled>Continuar</button>
+          </div>
+        </div>
+
+        <!-- Step: comment -->
+        <div id="step-comment" class="step card">
+          <span style="font-size:var(--text-xs);font-weight:600;color:var(--text-muted);letter-spacing:var(--tracking-wide);text-transform:uppercase">Último paso</span>
+          <h2 style="font-size:var(--text-2xl);font-weight:700;margin:var(--space-3) 0 var(--space-3)">¿Algo más que quiera decirnos?</h2>
+          <p style="font-size:var(--text-sm);color:var(--text-secondary);margin:0 0 var(--space-5)">Espacio abierto para temas sobre el SCADA/EMS que no fueron cubiertos en las preguntas anteriores. Opcional.</p>
+          <textarea id="comment-text" rows="5" placeholder="Escriba aquí sus comentarios adicionales…" style="resize:vertical;margin-bottom:var(--space-8)"></textarea>
+
+          <div id="submit-error" class="error-box" style="margin-bottom:var(--space-6);display:none">
+            <span>⚠</span><span>Se perdió la conexión antes de enviar. Su respuesta no se guardó — no hay guardado parcial en esta versión. Intente enviar de nuevo.</span>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <button id="btn-comment-back" class="btn btn-ghost btn-md">Atrás</button>
+            <button id="btn-submit" class="btn btn-primary btn-lg">Enviar respuesta</button>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;margin-top:var(--space-8);padding-top:var(--space-5);border-top:1px solid var(--border-subtle);cursor:pointer">
+            <input id="demo-error-toggle" type="checkbox" style="width:auto">
+            <span style="font-size:var(--text-xs);color:var(--text-muted)">Modo demo del prototipo: simular pérdida de conexión al enviar</span>
+          </label>
+        </div>
+
+        <!-- Step: done -->
+        <div id="step-done" class="step card" style="text-align:center;padding:var(--space-12)">
+          <div style="width:64px;height:64px;border-radius:50%;background:rgba(0,184,169,0.12);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-6)">
+            <span style="font-size:30px;color:var(--color-turquoise)">✓</span>
+          </div>
+          <h2 style="font-size:var(--text-2xl);font-weight:700;margin:0 0 var(--space-3)">Respuesta registrada</h2>
+          <p style="font-size:var(--text-base);color:var(--text-secondary);line-height:var(--leading-normal);max-width:420px;margin:0 auto var(--space-8)">Gracias por su participación. Su respuesta quedó guardada de forma anónima, trazable únicamente por rol. No es posible editarla después de este punto.</p>
+          <button id="btn-restart" class="btn btn-secondary btn-md">Volver al inicio</button>
+        </div>
+
+      </div>
+    </main>
+
+    <footer style="text-align:center;padding:var(--space-4);font-size:var(--text-xs);color:var(--text-muted)">Prototipo de encuesta · desarrollado por la consultora · sin desplegar en infraestructura institucional</footer>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { category: 'Aspectos funcionales', text: 'Las funcionalidades del SCADA/EMS cubren las necesidades operativas de mi rol.' },
+  { category: 'Aspectos funcionales', text: 'La interfaz del sistema es clara e intuitiva para las tareas diarias.' },
+  { category: 'Aspectos funcionales', text: 'El sistema permite visualizar el estado de la red en tiempo real de forma confiable.' },
+  { category: 'Aspectos operativos', text: 'El desempeño y tiempo de respuesta del sistema es adecuado durante la operación normal.' },
+  { category: 'Aspectos operativos', text: 'El sistema se mantiene estable durante condiciones de contingencia o alta carga.' },
+  { category: 'Aspectos operativos', text: 'Los procedimientos de respaldo y continuidad ante fallas del sistema son claros.' },
+  { category: 'Soporte técnico', text: 'El soporte técnico responde oportunamente ante incidentes del sistema.' },
+  { category: 'Soporte técnico', text: 'Recibo capacitación suficiente para operar o administrar el sistema.' },
+];
+
+const VALID_USER = 'piloto.cen';
+const VALID_PASS = 'SCADA-2026';
+
+const state = {
+  step: 'login', // login | intro | role | q0..q7 | comment | submitting | done
+  role: null,
+  answers: {},
+  qIndex: 0,
+};
+
+const $ = (id) => document.getElementById(id);
+
+function showView(step) {
+  $('view-login').classList.toggle('active', step === 'login');
+  $('view-app').classList.toggle('active', step !== 'login');
+  $('view-login').style.display = step === 'login' ? 'grid' : 'none';
+  $('view-app').style.display = step !== 'login' ? 'flex' : 'none';
+}
+
+function render() {
+  showView(state.step);
+
+  const steps = ['intro', 'role', 'question', 'comment', 'done'];
+  steps.forEach((s) => $('step-' + s).classList.remove('active'));
+
+  const showProgress = state.step.startsWith('q') || state.step === 'comment' || state.step === 'submitting';
+  $('progress-bar').style.display = showProgress ? 'block' : 'none';
+  if (showProgress) {
+    const pct = state.step === 'comment' || state.step === 'submitting'
+      ? 100
+      : Math.round(((state.qIndex + 1) / (QUESTIONS.length + 1)) * 100);
+    $('progress-fill').style.width = pct + '%';
+  }
+
+  if (state.step === 'intro') {
+    $('step-intro').classList.add('active');
+  } else if (state.step === 'role') {
+    $('step-role').classList.add('active');
+    renderRole();
+  } else if (state.step.startsWith('q')) {
+    $('step-question').classList.add('active');
+    renderQuestion();
+  } else if (state.step === 'comment' || state.step === 'submitting') {
+    $('step-comment').classList.add('active');
+    renderComment();
+  } else if (state.step === 'done') {
+    $('step-done').classList.add('active');
+  }
+}
+
+function renderRole() {
+  $('role-usuario').classList.toggle('selected', state.role === 'usuario');
+  $('role-usuario').querySelector('.radio-dot').classList.toggle('checked', state.role === 'usuario');
+  $('role-admin').classList.toggle('selected', state.role === 'admin');
+  $('role-admin').querySelector('.radio-dot').classList.toggle('checked', state.role === 'admin');
+  $('btn-role-continue').disabled = !state.role;
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[state.qIndex];
+  const answered = state.answers[state.qIndex];
+
+  $('q-category').textContent = q.category;
+  $('q-position').textContent = `Pregunta ${state.qIndex + 1} de ${QUESTIONS.length}`;
+  $('q-text').textContent = q.text;
+
+  const container = $('likert-options');
+  container.innerHTML = '';
+  [1, 2, 3, 4, 5].forEach((v) => {
+    const opt = document.createElement('div');
+    opt.className = 'likert-opt' + (answered === v ? ' selected' : '');
+    opt.innerHTML = `<span class="likert-dot">${v}</span>`;
+    opt.onclick = () => {
+      state.answers[state.qIndex] = v;
+      renderQuestion();
+      $('btn-q-next').disabled = false;
+    };
+    container.appendChild(opt);
+  });
+
+  $('btn-q-next').disabled = !answered;
+  $('btn-q-next').textContent = state.qIndex === QUESTIONS.length - 1 ? 'Ir a comentarios' : 'Continuar';
+}
+
+function renderComment() {
+  $('submit-error').style.display = state.step === 'submitting' ? 'none' : $('submit-error').dataset.show === '1' ? 'flex' : 'none';
+  $('btn-submit').disabled = state.step === 'submitting';
+  $('btn-submit').textContent = state.step === 'submitting' ? 'Enviando…' : 'Enviar respuesta';
+}
+
+// Login
+$('login-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const user = $('login-user').value.trim();
+  const pass = $('login-pass').value;
+  if (user === VALID_USER && pass === VALID_PASS) {
+    $('login-error').style.display = 'none';
+    state.step = 'intro';
+    render();
+  } else {
+    $('login-error').style.display = 'flex';
+  }
+});
+
+// Intro -> role
+$('btn-go-role').addEventListener('click', () => {
+  state.step = 'role';
+  render();
+});
+
+// Role selection
+$('role-usuario').addEventListener('click', () => { state.role = 'usuario'; renderRole(); });
+$('role-admin').addEventListener('click', () => { state.role = 'admin'; renderRole(); });
+$('btn-role-back').addEventListener('click', () => { state.step = 'intro'; render(); });
+$('btn-role-continue').addEventListener('click', () => {
+  state.step = 'q0';
+  state.qIndex = 0;
+  render();
+});
+
+// Question navigation
+$('btn-q-back').addEventListener('click', () => {
+  if (state.qIndex === 0) {
+    state.step = 'role';
+  } else {
+    state.qIndex -= 1;
+    state.step = 'q' + state.qIndex;
+  }
+  render();
+});
+$('btn-q-next').addEventListener('click', () => {
+  const next = state.qIndex + 1;
+  if (next < QUESTIONS.length) {
+    state.qIndex = next;
+    state.step = 'q' + next;
+  } else {
+    state.step = 'comment';
+  }
+  render();
+});
+
+// Comment step
+$('btn-comment-back').addEventListener('click', () => {
+  state.qIndex = QUESTIONS.length - 1;
+  state.step = 'q' + state.qIndex;
+  render();
+});
+
+$('btn-submit').addEventListener('click', () => {
+  state.step = 'submitting';
+  render();
+  setTimeout(() => {
+    if ($('demo-error-toggle').checked) {
+      state.step = 'comment';
+      $('submit-error').dataset.show = '1';
+      render();
+    } else {
+      state.step = 'done';
+      render();
+    }
+  }, 900);
+});
+
+// Restart
+$('btn-restart').addEventListener('click', () => {
+  state.step = 'login';
+  state.role = null;
+  state.answers = {};
+  state.qIndex = 0;
+  $('login-user').value = '';
+  $('login-pass').value = '';
+  $('login-error').style.display = 'none';
+  $('comment-text').value = '';
+  $('demo-error-toggle').checked = false;
+  $('submit-error').dataset.show = '0';
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
